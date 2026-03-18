@@ -53,7 +53,8 @@ def fill_space_optimized(chunks, space, container):
     for idx in sorted_indices:
         chunk = chunks[idx]
         for _ in range(chunk['quantity']):
-            container.append({'orderId': chunk['orderId'], 'sku': chunk['sku'], 'type': chunk['type']})
+            # 修复：将 chunk['orderId'] 改为 chunk['id']
+            container.append({'orderId': chunk['id'], 'sku': chunk['sku'], 'type': chunk['type']})
         chunks.pop(idx)
 
     space -= best_sum
@@ -63,7 +64,8 @@ def fill_space_optimized(chunks, space, container):
         chunk = chunks[0]
         take = min(space, chunk['quantity'])
         for _ in range(take):
-            container.append({'orderId': chunk['orderId'], 'sku': chunk['sku'], 'type': chunk['type']})
+            # 修复：将 chunk['orderId'] 改为 chunk['id']
+            container.append({'orderId': chunk['id'], 'sku': chunk['sku'], 'type': chunk['type']})
         chunk['quantity'] -= take
         space -= take
         if chunk['quantity'] == 0:
